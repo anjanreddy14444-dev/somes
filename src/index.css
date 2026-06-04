@@ -1,0 +1,69 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500;600&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* === EXACT COLORS FROM FIGMA === */
+  --hero-bg:           #ffffff;
+  --hero-text:         #1a1a1a;
+
+  --white:             #ffffff;
+  --off-white:         #fafafa;
+  --dark:              #1a1a1a;
+
+  /* Highlight pills */
+  --pill-pink:         #f472b6;   /* "changing" */
+  --pill-green:        #a8d5a2;   /* "status" / "can" / "See how" */
+  --pill-yellow-ul:    #e8c84a;   /* underline on "thinkers" */
+
+  /* Decorative */
+  --red-squiggle:      #f05454;   /* red curving line */
+  --red-triangle:      #f05454;   /* triangles in About */
+  --red-coral-shape:   #f07070;   /* coral bracket shape on Hero left */
+
+  /* Newsletter / Footer bg */
+  --mint-bg:           #d8ede3;
+
+  /* Purple teardrop */
+  --purple-drop:       #7c3aed;
+
+  /* Text */
+  --text-body:         #4a4a4a;
+  --text-muted:        #888888;
+  --text-tag:          #777777;
+  --border-color:      #e2e2e2;
+
+  /* Fonts */
+  --font-serif:  'Playfair Display', Georgia, serif;
+  --font-sans:   'Jost', sans-serif;
+
+  --max-w: 1180px;
+  --ease:  cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  color: var(--dark);
+  background: #ffffff;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img   { max-width: 100%; display: block; object-fit: cover; }
+a     { text-decoration: none; color: inherit; }
+ul    { list-style: none; }
+button { cursor: pointer; border: none; font-family: var(--font-sans); }
+address { font-style: normal; }
+
+
+html, body, #root {
+  background: #ffffff !important;
+  color-scheme: light !important;
+}

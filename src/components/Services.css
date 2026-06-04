@@ -1,0 +1,105 @@
+.svc {
+  background: #ffffff;
+  padding: 4.5rem 1.5rem 5rem;
+}
+
+.svc__inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+
+/* ── Heading ── */
+.svc__head {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.svc__h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 5.5vw, 4rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--dark);
+}
+
+/* "can" green pill — italic serif */
+.svc__can {
+  background: var(--pill-green);
+  color: var(--dark);
+  padding: 0.04em 0.28em 0.1em;
+  border-radius: 5px;
+  font-style: italic;
+  display: inline-block;
+}
+
+/* Squiggle — positioned top-right of heading area */
+.svc__squiggle {
+  position: absolute;
+  top: -1rem;
+  right: 0;
+  width: 220px;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+/* ── Service rows ── */
+.svc__list {
+  margin-top: 0.5rem;
+}
+
+.svc__item {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  align-items: center;
+  gap: 2rem;
+  padding: 1.4rem 0;
+  border-top: 1px solid var(--border-color);
+}
+.svc__item:last-child {
+  border-bottom: 1px solid var(--border-color);
+}
+.svc__item:hover { background: rgba(0,0,0,0.015); }
+
+.svc__tag {
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--text-tag);
+  line-height: 1.55;
+  white-space: pre-line;
+}
+
+.svc__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  transition: gap 0.25s;
+}
+.svc__link:hover { gap: 1.8rem; }
+
+.svc__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  font-weight: 400;
+  color: var(--dark);
+  letter-spacing: -0.01em;
+}
+
+.svc__arrow {
+  font-size: 1.15rem;
+  color: var(--dark);
+  flex-shrink: 0;
+  transition: transform 0.25s;
+}
+.svc__link:hover .svc__arrow { transform: translateX(7px); }
+
+/* ── Responsive ── */
+@media (max-width: 620px) {
+  .svc__item {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+  .svc__squiggle { display: none; }
+  .svc__tag { white-space: normal; }
+}

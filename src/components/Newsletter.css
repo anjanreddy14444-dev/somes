@@ -1,0 +1,85 @@
+.nl {
+  background: #d8ede3;       /* #d8ede3 — mint green from Figma */
+  padding: 4.5rem 1.5rem 4rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Red arrows — top-center-left */
+.nl__arrows {
+  position: absolute;
+  top: 1.6rem;
+  left: calc(50% - 90px);
+  width: 80px;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+/* Purple teardrop — right side */
+.nl__drop {
+  position: absolute;
+  right: 4%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 56px;
+  height: 88px;
+  background: var(--purple-drop);   /* #7c3aed */
+  border-radius: 0 56px 56px 0;
+  opacity: 0.92;
+}
+
+.nl__body {
+  position: relative;
+  z-index: 2;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.nl__h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 5.5vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: var(--dark);
+  margin-bottom: 0.9rem;
+}
+
+.nl__sub {
+  font-size: 0.82rem;
+  font-weight: 300;
+  color: #555;
+  margin-bottom: 2rem;
+}
+
+.nl__btn {
+  background: var(--dark);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  padding: 0.9rem 2.6rem;
+  border-radius: 50px;
+  transition: background 0.22s, transform 0.22s, box-shadow 0.22s;
+}
+.nl__btn:hover {
+  background: #333;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(0,0,0,0.18);
+}
+.nl__btn:active { transform: translateY(0); }
+
+.nl__thanks {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #1a6e3c;
+  background: rgba(26,110,60,0.08);
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+}
+
+@media (max-width: 480px) {
+  .nl__drop { display: none; }
+}

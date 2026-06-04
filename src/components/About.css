@@ -1,0 +1,195 @@
+.about {
+  background: #ffffff;
+  position: relative;
+}
+
+/* ── Shared row layout ── */
+.about__row {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 5rem 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4.5rem;
+  align-items: center;
+  position: relative;
+}
+
+/* ── Pink radial glow (Row A only) ── */
+.about__glow {
+  position: absolute;
+  width: 480px; height: 480px;
+  background: radial-gradient(circle, rgba(255, 160, 180, 0.22) 0%, transparent 68%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Text side ── */
+.about__text {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.about__h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 3vw, 2.55rem);
+  font-weight: 400;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  color: var(--dark);
+}
+
+/* Underlines */
+.about__ul-yellow {
+  text-decoration: underline;
+  text-decoration-color: var(--pill-yellow-ul);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+.about__ul-green {
+  text-decoration: underline;
+  text-decoration-color: var(--pill-green);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+.about__ul-yellow2 {
+  text-decoration: underline;
+  text-decoration-color: var(--pill-yellow-ul);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+}
+
+/* Green box highlight */
+.about__box-green {
+  background: var(--pill-green);
+  padding: 0.02em 0.22em 0.06em;
+  border-radius: 4px;
+  color: var(--dark);
+  display: inline;
+}
+
+.about__body {
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--text-body);
+  line-height: 1.82;
+  max-width: 370px;
+}
+
+.about__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--dark);
+  letter-spacing: 0.01em;
+  transition: gap 0.25s;
+}
+.about__more:hover { gap: 1.1rem; }
+
+.about__dash {
+  display: inline-block;
+  width: 44px; height: 1px;
+  background: var(--dark);
+  vertical-align: middle;
+  transition: width 0.25s;
+}
+.about__more:hover .about__dash { width: 62px; }
+
+/* ── Image column ── */
+.about__img-col {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+}
+
+.about__circle {
+  width: min(340px, 100%);
+  height: min(340px, 55vw);
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 10px 42px rgba(0,0,0,0.10);
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+}
+.about__circle img { width: 100%; height: 100%; }
+.about__circle:hover img { transform: scale(1.05); transition: transform 0.5s var(--ease); }
+
+/* ── Triangles ── */
+.about__tri {
+  position: absolute;
+  z-index: 1;
+  width: 0; height: 0;
+  border-style: solid;
+}
+
+/* Row A – single red triangle top-right of image */
+.about__tri--top {
+  border-left: 52px solid transparent;
+  border-right: 52px solid transparent;
+  border-bottom: 84px solid var(--red-triangle);
+  top: -10px;
+  right: 12%;
+}
+
+/* Row B – big triangle behind image (bottom-left area) */
+.about__tri--big {
+  border-left: 66px solid transparent;
+  border-right: 66px solid transparent;
+  border-bottom: 108px solid var(--red-triangle);
+  bottom: 0px;
+  left: 5%;
+  z-index: 3;
+}
+
+/* Row B – small triangle overlapping */
+.about__tri--small {
+  border-left: 40px solid transparent;
+  border-right: 40px solid transparent;
+  border-bottom: 64px solid var(--red-triangle);
+  bottom: 28px;
+  left: 30%;
+  z-index: 3;
+}
+
+/* ── Red squiggle line between rows ── */
+.about__squiggle {
+  display: block;
+  width: 100%;
+  height: 90px;
+  margin: -1rem 0;
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+/* ── Responsive ── */
+@media (max-width: 840px) {
+  .about__row {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding: 3.5rem 1.5rem;
+  }
+
+  /* On mobile, image always on top */
+  .about__row--a .about__img-col { order: -1; }
+
+  .about__circle {
+    width: 240px; height: 240px;
+  }
+
+  .about__body { max-width: 100%; }
+  .about__glow { display: none; }
+
+  .about__tri--top  { display: none; }
+  .about__tri--big  { left: -5%; }
+  .about__tri--small{ display: none; }
+}

@@ -1,0 +1,70 @@
+.ft {
+  background: #d8ede3;   /* same mint green as newsletter */
+  padding: 0 1.5rem 2rem;
+}
+
+.ft__inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+
+.ft__rule {
+  height: 1px;
+  background: rgba(0,0,0,0.13);
+  margin-bottom: 2.2rem;
+}
+
+.ft__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem 1.5rem;
+}
+
+.ft__head {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 0.9rem;
+  letter-spacing: 0.01em;
+}
+
+.ft__links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ft__lnk {
+  font-size: 0.77rem;
+  font-weight: 300;
+  color: #4a4a4a;
+  transition: color 0.2s;
+}
+.ft__lnk:hover { color: var(--dark); }
+
+.ft__addr {
+  font-style: normal;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.ft__addr p {
+  font-size: 0.77rem;
+  font-weight: 300;
+  color: #4a4a4a;
+  line-height: 1.55;
+}
+
+.ft__copy {
+  margin-top: 2rem;
+  text-align: center;
+  font-size: 0.72rem;
+  color: #777;
+}
+
+@media (max-width: 760px) {
+  .ft__grid { grid-template-columns: repeat(2, 1fr); gap: 1.8rem 1.5rem; }
+}
+@media (max-width: 380px) {
+  .ft__grid { grid-template-columns: 1fr; }
+}
